@@ -1,25 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EventFlow - Accueil</title>
     <link rel="stylesheet" href="css/accueil.css">
 </head>
-
 <body>
 
     <header>
         <div class="logo">▢ EventFlow</div>
 
         <nav>
-            <a href="index.php">Accueil</a>
+            <a href="accueil.html">Accueil</a>
             <a href="evenements.html">Événements</a>
             <a href="apropos.html">À propos</a>
         </nav>
 
-        <div>
+        <div >
             <a href="#" class="login">Se connecter</a>
             <a href="#" class="signup">S'inscrire</a>
         </div>
@@ -42,28 +41,30 @@
 
     <section class="events">
         <h2>Événements populaires</h2>
+
         <div class="cards">
 
-            <?php foreach ($evenements as $evenement): ?>
-                <div class="card">
-                    <img src="<?= htmlspecialchars($evenement['image']) ?>" alt="Événement">
-                    <h3>
-                        <?= htmlspecialchars($evenement['titre']) ?>
-                    </h3>
-                    <p>
-                        <?= htmlspecialchars($evenement['date']) ?>
-                    </p>
-                    <p>
-                        <?= htmlspecialchars($evenement['ville']) ?>
-                    </p>
-                    <?php if ($evenement['disponible'] == true): ?>
-                        <a href="detail.html">Voir les détails →</a>
-                    <?php else: ?>
-                        <a href="#"> Inscriptions terminées</a>
+             <?php foreach ($evenements as $evenement):?>
 
-                    <?php endif; ?>
-                </div>
-            <?php endforeach; ?>
+            <div class="card">
+                <img src= "<?=htmlspecialchars($evenement['image']) ?>" alt="Événement">
+                <h3>
+                    <?= htmlspecialchars($evenement ['titre'])?>
+                </h3>
+                <p> 
+                    <?= htmlspecialchars($evenement ['date'])?>
+                </p>
+                <p> 
+                    <?= htmlspecialchars($evenement ['ville'])?>
+                </p>
+                <?php if ($evenement['disponible'] == true ):?>
+                <a href="<?= htmlspecialchars($evenement ['deatil'])?>">Voir les détails →</a>
+                <?php else :?>
+                    <a href="#"> Inscriptions terminées</a>
+
+                    <?php endif ; ?>
+            </div>
+               <?php endforeach ;?>
 
         </div>
     </section>
@@ -96,7 +97,7 @@
     <footer>
         <div class="logo">▢ EventFlow</div>
         <nav>
-            <a href="accueil.php">Accueil</a>
+            <a href="accueil.html">Accueil</a>
             <a href="evenements.html">Événements</a>
             <a href="apropos.html">À propos</a>
             <a href="contact.html">Contact</a>
@@ -105,5 +106,4 @@
     </footer>
 
 </body>
-
 </html>
